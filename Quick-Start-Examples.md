@@ -1,4 +1,4 @@
-# Quick Start Examples
+# Examples
 In this wiki you can see some examples for working with this library.
 
 ## Connection Setup
