@@ -25,7 +25,7 @@ Steps:
 7. Wait Some time (any scenario you have)
 8. Send Ping Frame (warming up connection)
 9. Send Concatenated Data Frames
-10. Hopefully Get a Successful Race Condition on H2
+10. Parse the Response Frames & Hopefully Get a Successful Race Condition on H2
 
 
 ```python
@@ -88,5 +88,9 @@ sleep(0.1)
 h2_conn.send_ping_frame()
 
 # send remaining data frames
-h2_conn.send_frames(temp_headers_bytes)
+h2_conn.send_frames(temp_data_bytes)
+
+# parse response frames
+resp = h2_conn.read_response_from_socket(_timeout=3)
+h2_conn.parse_frames_bytes(resp)
 ```
