@@ -33,6 +33,7 @@ Steps:
 8. Send Ping Frame (warming up connection)
 9. Send Concatenated Data Frames
 10. Hopefully Get a Successful Race Condition on H2
+11. Close the Connection
 
 
 ```python
@@ -100,7 +101,11 @@ h2_conn.send_ping_frame()
 # send remaining data frames
 h2_conn.send_frames(temp_data_bytes)
 
-# After you have got your responses, press CTRL-C to exit
+# wait some time to parse the responses for sent requests
+sleep(5)
+
+# close the connection to stop response parsing and exit the script
+h2_conn.close_connection()
 ```
 
 ## Parse Response Manually
@@ -128,5 +133,13 @@ h2_conn.setup_connection()
 
 # start the thread which parses responses asynchronous
 h2_conn.start_thread_response_parsing(_timeout=0.5)
+...DO OTHER THINGS...
+...SEND REQUESTS...
+
+# wait some time to parse all responses
+sleep(5)
+
+# close the connection to exit
+h2_conn.close_connection()
 ```
-If you are using this technique to parse the responses, you have to press `CTRL-C` to exit the script.
+If you are using this technique to parse the responses, you have to close the connection after getting all responses to stop response parsing and exit the thread (exit the script).
