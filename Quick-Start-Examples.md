@@ -3,7 +3,7 @@
 In this wiki you can see some examples for working with this library.
 
 ## Connection Setup
-Before anything to do, you have to set up the connection and then work with different methods:
+Before anything to do, you have to set up the connection and then work with different methods. You also can automatically parse response by using `start_thread_response_parsing()` method:
 ```python
 from h2spacex import H2OnTlsConnection
 
@@ -13,10 +13,16 @@ h2_conn = H2OnTlsConnection(
 )
 
 h2_conn.setup_connection()
+
+# optional start parsing response (this function is threaded)
+h2_conn.start_thread_response_parsing()
 ```
 
 ## Single Packet Attack on POST Requests (Requests with Body)
 Steps:
+0. Setup Connection
+   1.  You can [parse response frames automatically](#parse-response-automatically) by using `start_thread_response_parsing` method
+   2. Or you can [parse response frames manually](#parse-response-manually) 
 1. Define Headers & Body for Requests
 2. Generate Stream IDs to Invoke Requests
 3. Create Header Frames & Data Frame Containing Last Byte
@@ -26,7 +32,7 @@ Steps:
 7. Wait Some time (any scenario you have)
 8. Send Ping Frame (warming up connection)
 9. Send Concatenated Data Frames
-10. Parse the Response Frames & Hopefully Get a Successful Race Condition on H2
+10. Hopefully Get a Successful Race Condition on H2
 
 
 ```python
@@ -39,6 +45,9 @@ h2_conn = H2OnTlsConnection(
 )
 
 h2_conn.setup_connection()
+
+# start the thread which parses responses asynchronous
+h2_conn.start_thread_response_parsing(_timeout=0.5)
 
 headers = """accept: */*
 content-type: application/x-www-form-urlencoded
@@ -91,7 +100,33 @@ h2_conn.send_ping_frame()
 # send remaining data frames
 h2_conn.send_frames(temp_data_bytes)
 
+# After you have got your responses, press CTRL-C to exit
+```
+
+## Parse Response Manually
+Except using `start_thread_response_parsing` method, you can use this technique when you sent all of your requests:
+```python
+Send all requests
+.
+.
 # parse response frames
 resp = h2_conn.read_response_from_socket(_timeout=3)
 h2_conn.parse_frames_bytes(resp)
 ```
+
+## Parse Response Automatically
+Use `start_thread_response_parsing()` method after setting up the connection:
+```python
+...IMPORTS...
+
+h2_conn = H2OnTlsConnection(
+    hostname='http2.github.io',
+    port_number=443
+)
+
+h2_conn.setup_connection()
+
+# start the thread which parses responses asynchronous
+h2_conn.start_thread_response_parsing(_timeout=0.5)
+```
+If you are using this technique to parse the responses, you have to press `CTRL-C` to exit the script.
