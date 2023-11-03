@@ -22,8 +22,8 @@ h2_conn.start_thread_response_parsing()
 Steps:
 
 0. Setup Connection
-   1.  You can [parse response frames automatically](#parse-response-automatically) by using `start_thread_response_parsing` method
-   2. Or you can [parse response frames manually](#parse-response-manually) 
+   1. Or you can [parse response frames manually](#parse-response-manually) (Recommended Method)
+   2. You can [parse response frames automatically](#parse-response-automatically) by using `start_thread_response_parsing` method (Not Ready Yet)
 1. Define Headers & Body for Requests
 2. Generate Stream IDs to Invoke Requests
 3. Create Header Frames & Data Frame Containing Last Byte
@@ -40,6 +40,7 @@ Steps:
 ```python
 from h2spacex import H2OnTlsConnection
 from time import sleep
+from h2spacex import h2_frames
 
 h2_conn = H2OnTlsConnection(
     hostname='http2.github.io',
@@ -47,9 +48,6 @@ h2_conn = H2OnTlsConnection(
 )
 
 h2_conn.setup_connection()
-
-# start the thread which parses responses asynchronous
-h2_conn.start_thread_response_parsing(_timeout=0.5)
 
 headers = """accept: */*
 content-type: application/x-www-form-urlencoded
@@ -102,14 +100,17 @@ h2_conn.send_ping_frame()
 # send remaining data frames
 h2_conn.send_frames(temp_data_bytes)
 
-# wait some time to parse the responses for sent requests
-sleep(5)
+# parse response frames
+resp = h2_conn.read_response_from_socket(_timeout=3)
+frame_parser = h2_frames.FrameParser(h2_connection=h2_conn)
+frame_parser.add_frames(resp)
+frame_parser.show_response_of_sent_requests()
 
 # close the connection to stop response parsing and exit the script
 h2_conn.close_connection()
 ```
 
-## Parse Response Manually
+## Parse Response Manually (Recommended Method)
 Except using `start_thread_response_parsing` method, you can use this technique when you sent all of your requests:
 ```python
 Send all requests
@@ -117,10 +118,12 @@ Send all requests
 .
 # parse response frames
 resp = h2_conn.read_response_from_socket(_timeout=3)
-h2_conn.parse_frames_bytes(resp)
+frame_parser = h2_frames.FrameParser(h2_connection=h2_conn)
+frame_parser.add_frames(resp)
+frame_parser.show_response_of_sent_of_sent_requests()
 ```
 
-## Parse Response Automatically
+## Parse Response Automatically (Not Ready Yet)
 Use `start_thread_response_parsing()` method after setting up the connection:
 ```python
 ...IMPORTS...
