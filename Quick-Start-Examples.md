@@ -13,9 +13,6 @@ h2_conn = H2OnTlsConnection(
 )
 
 h2_conn.setup_connection()
-
-# optional start parsing response (this function is threaded)
-h2_conn.start_thread_response_parsing()
 ```
 
 ## Single Packet Attack on POST Requests (Requests with Body)
@@ -33,7 +30,7 @@ Steps:
 7. Wait Some time (any scenario you have)
 8. Send Ping Frame (warming up connection)
 9. Send Concatenated Data Frames
-10. Hopefully Get a Successful Race Condition on H2
+10. Parse the Response & Hopefully Get a Successful Race Condition on H2
 11. Close the Connection
 
 
