@@ -19,8 +19,8 @@ h2_conn.setup_connection()
 Steps:
 
 0. Setup Connection
-   1. Or you can [parse response frames manually](#parse-response-manually-recommended-method) (Recommended Method)
-   2. You can [parse response frames automatically](#parse-response-automatically-not-ready-yet) by using `start_thread_response_parsing` method (Not Ready Yet)
+   1. You can [parse response frames manually](#parse-response-manually-recommended-method) (Recommended Method)
+   2. Or you can [parse response frames automatically](#parse-response-automatically-not-ready-yet) by using `start_thread_response_parsing` method (Not Ready Yet)
 1. Define Headers & Body for Requests
 2. Generate Stream IDs to Invoke Requests
 3. Create Header Frames & Data Frame Containing Last Byte
