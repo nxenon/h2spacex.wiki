@@ -1,4 +1,5 @@
 # TODO
+
 - Single Packet Attack - POST &...
   - [x] implement
   - [ ] test functionality on different H2 frameworks
@@ -7,5 +8,10 @@
   - [ ] Content-Length: 1 Method
   - [ ] POST Request with x-override-method: GET header
   - [ ] test functionality on different H2 frameworks
-- Threading Response Parsing
-  - [ ] implement
+- Response Parsing
+  - [x] implement
+  - [ ] implement threaded response parser
+  - [x] Body Decompression
+    - [x] gzip
+    - [x] br
+    - [x] deflate
