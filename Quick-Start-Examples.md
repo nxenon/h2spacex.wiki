@@ -3,7 +3,7 @@
 In this wiki you can see some examples for working with this library.
 
 ## Connection Setup
-Before anything to do, you have to set up the connection and then work with different methods. You also can automatically parse response by using `start_thread_response_parsing()` method:
+Before anything to do, you have to set up the connection and then work with different methods.
 ```python
 from h2spacex import H2OnTlsConnection
 
@@ -14,6 +14,7 @@ h2_conn = H2OnTlsConnection(
 
 h2_conn.setup_connection()
 ```
+For changing default Settings fields which the library sends, see this [part](#change-the-default-client-settings).
 
 ## Single Packet Attack on POST Requests (Requests with Body)
 Steps:
@@ -144,3 +145,49 @@ sleep(5)
 h2_conn.close_connection()
 ```
 If you are using this technique to parse the responses, you have to close the connection after getting all responses to stop response parsing and exit the thread (exit the script).
+
+## Change the Default Client Settings
+For changing default Settings, before setting up the connection, you can use this method:
+
+```python
+h2_conn = H2OnTlsConnection(
+    hostname='nxenon.ir',
+    port_number=443
+)
+# change the library default value
+h2_conn.DEFAULT_SETTINGS['SETTINGS_MAX_CONCURRENT_STREAMS']['value'] = 100
+# you can also change other Settings values
+.
+h2_conn.setup_connection()
+```
+To avoid sending a Setting at all, just set the value of that header to `None`.
+
+### Default Settings Keys & Values
+```python
+DEFAULT_SETTINGS = {
+   'SETTINGS_HEADER_TABLE_SIZE': {
+       'id': 1,
+       'value': 4096
+   },
+   'SETTINGS_ENABLE_PUSH': {
+       'id': 2,
+       'value': 0
+   },
+   'SETTINGS_MAX_CONCURRENT_STREAMS': {
+       'id': 3,
+       'value': 100
+   },
+   'SETTINGS_INITIAL_WINDOW_SIZE': {
+       'id': 4,
+       'value': 65535
+   },
+   'SETTINGS_MAX_FRAME_SIZE': {
+       'id': 5,
+       'value': 16384
+   },
+   'SETTINGS_MAX_HEADER_LIST_SIZE': {
+       'id': 6,
+       'value': None  # this Setting will not be sent, bcs its value is None
+   },
+}
+```
