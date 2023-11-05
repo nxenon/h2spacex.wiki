@@ -160,7 +160,7 @@ h2_conn.DEFAULT_SETTINGS['SETTINGS_MAX_CONCURRENT_STREAMS']['value'] = 100
 .
 h2_conn.setup_connection()
 ```
-To avoid sending a Setting at all, just set the value of that header to `None`.
+To avoid sending a Setting at all, just set the value of that Settings to `None`.
 
 ### Default Settings Keys & Values
 ```python
