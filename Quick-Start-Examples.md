@@ -191,3 +191,12 @@ DEFAULT_SETTINGS = {
    },
 }
 ```
+## Proxy Example
+```python
+h2_conn = H2OnTlsConnection(
+    hostname='http2.github.io',
+    port_number=443,
+    proxy_hostname='127.0.0.1',
+    proxy_port_number=10808
+)
+```

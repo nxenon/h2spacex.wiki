@@ -15,3 +15,5 @@
     - [x] gzip
     - [x] br
     - [x] deflate
+- Proxy
+  - [x] Socks5 Proxy
