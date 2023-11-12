@@ -2,12 +2,9 @@
 
 - Single Packet Attack - POST &...
   - [x] implement
-  - [ ] test functionality on different H2 frameworks
 - Single Packet Attack - GET
-  - [ ] implement
-  - [ ] Content-Length: 1 Method
-  - [ ] POST Request with x-override-method: GET header
-  - [ ] test functionality on different H2 frameworks
+  - [x] Content-Length: 1 Method
+  - [x] POST Request with x-override-method: GET header
 - Response Parsing
   - [x] implement
   - [ ] implement threaded response parser
@@ -15,5 +12,5 @@
     - [x] gzip
     - [x] br
     - [x] deflate
-- Proxy
+- [Proxy](https://github.com/nxenon/h2spacex/wiki/Quick-Start-Examples#proxy-example)
   - [x] Socks5 Proxy
