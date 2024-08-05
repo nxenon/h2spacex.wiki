@@ -17,7 +17,7 @@ h2_conn.setup_connection()
 For changing default Settings fields which the library sends, see this [part](#change-the-default-client-settings).
 
 ## Single Packet Attack on GET Requests (Requests without Body)
-See [GET-SPA-Methods](GET-SPA-Methods.md)
+See [GET-SPA-Methods](GET-SPA-Methods)
 
 ## Single Packet Attack on POST Requests (Requests with Body)
 Steps:
