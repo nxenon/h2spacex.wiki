@@ -3,6 +3,7 @@
 - Single Packet Attack - POST &...
   - [x] implement
 - Single Packet Attack - GET
+  - [x] Remove END_STREAM flag  
   - [x] Content-Length: 1 Method
   - [x] POST Request with x-override-method: GET header
 - Response Parsing
