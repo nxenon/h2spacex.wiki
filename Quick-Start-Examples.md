@@ -2,6 +2,10 @@
 # Examples
 In this wiki you can see some examples for working with this library.
 
+## Improved Version of Single Packet Attack (Black Hat 2024)
+
+[See This Page](./SPA-New-Method)
+
 ## Connection Setup
 Before anything to do, you have to set up the connection and then work with different methods.
 ```python
@@ -15,6 +19,20 @@ h2_conn = H2OnTlsConnection(
 h2_conn.setup_connection()
 ```
 For changing default Settings fields which the library sends, see this [part](#change-the-default-client-settings).
+
+
+## Disable Logging (Printing)
+to avoid printing some stuff and errors, you can do this technique:
+
+1. just add this to first line of your code:
+
+
+      from h2spacex.modules import logger
+      logger.be_silent_key = True
+
+
+also avoid using `show_response_of_sent_requests` function because it prints the responses!
+
 
 ## Single Packet Attack on GET Requests (Requests without Body)
 See [GET-SPA-Methods](GET-SPA-Methods)
