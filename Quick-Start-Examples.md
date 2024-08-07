@@ -27,8 +27,8 @@ to avoid printing some stuff and errors, you can do this technique:
 1. just add this to first line of your code:
 
 
-      from h2spacex.modules import logger
-      logger.be_silent_key = True
+          from h2spacex.modules import logger
+          logger.be_silent_key = True
 
 
 also avoid using `show_response_of_sent_requests` function because it prints the responses!
