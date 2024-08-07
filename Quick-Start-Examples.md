@@ -27,7 +27,7 @@ to avoid printing some stuff and errors, you can do this technique:
 1. just add this to first line of your code:
 
 
-          from h2spacex.modules import logger
+          from h2spacex import logger
           logger.be_silent_key = True
 
 
