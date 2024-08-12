@@ -11,6 +11,7 @@ In this method you have to send a PING frame, before sending the requests:
 5. wait for 100ms
 6. send a ping frame
 7. send the final frames
+8. Use `start_thread_response_parsing` method [below](#parse-response-threaded--response-times-for-timing-attacks) to get responses times in nano seconds. 
 
 ![Improved Version Image](https://github.com/user-attachments/assets/bf7bf88c-937a-4a95-899b-990bc6fc6a23)
 
@@ -24,81 +25,39 @@ h2_conn.send_ping_frame()
 h2_conn.send_frames(temp_data_bytes)  # last frames with last bytes
 ```
 
-## Full Code
-
+## Parse Response (Threaded) + Response Times for Timing Attacks
+Use `start_thread_response_parsing()` method after setting up the connection or after sending your requests:
 ```python
-from h2spacex import H2OnTlsConnection
-from time import sleep
-from h2spacex import h2_frames
+...IMPORTS...
 
 h2_conn = H2OnTlsConnection(
     hostname='http2.github.io',
     port_number=443
 )
 
-headers = """accept: */*
-content-type: application/x-www-form-urlencoded
-...
-"""
-
-body = """BODY
-DATA...
-...
-"""
-stream_ids_list = h2_conn.generate_stream_ids(number_of_streams=5)
-
-all_headers_frames = []  # all headers frame + data frames which have not the last byte
-all_data_frames = []  # all data frames which contain the last byte
-
-for s_id in stream_ids_list:
-
-    header_frames_without_last_byte, last_data_frame_with_last_byte = h2_conn.create_single_packet_http2_post_request_frames(
-        method='POST',
-        headers_string=headers,
-        scheme='https',
-        stream_id=s_id,
-        authority="http2.github.io",
-        body=body,
-        path='/somePath'
-    )
-    
-    all_headers_frames.append(header_frames_without_last_byte)
-    all_data_frames.append(last_data_frame_with_last_byte)
-    
-# concatenate all headers bytes
-temp_headers_bytes = b''
-for h in all_headers_frames:
-    temp_headers_bytes += bytes(h)
-
-# concatenate all data frames which have last byte
-temp_data_bytes = b''
-for d in all_data_frames:
-    temp_data_bytes += bytes(d)    
-
 h2_conn.setup_connection()
-h2_conn.send_ping_frame()  # important line (in improved version of single packet attack)  
-    
-# send header frames
-h2_conn.send_frames(temp_headers_bytes)
 
-# wait some time
-sleep(0.1)
+# ...Send Requests with Single Packet Attack Technique...
 
-# send ping frame to warm up connection
-h2_conn.send_ping_frame()
+h2_conn.start_thread_response_parsing(_timeout=3)
+while not h2_conn.is_threaded_response_finished:
+    sleep(1)
 
-# send remaining data frames
-h2_conn.send_frames(temp_data_bytes)
+if h2_conn.is_threaded_response_finished is None:
+    print('Error has occurred!')
+    exit()
 
-# parse response frames
-resp = h2_conn.read_response_from_socket(_timeout=3)
-frame_parser = h2_frames.FrameParser(h2_connection=h2_conn)
-frame_parser.add_frames(resp)
-frame_parser.show_response_of_sent_requests()
+frame_parser = h2_conn.threaded_frame_parser
 
-# close the connection to stop response parsing and exit the script
 h2_conn.close_connection()
+
+for x in frame_parser.headers_and_data_frames.keys():
+    d = frame_parser.headers_and_data_frames[x]
+    print(f'Stream ID: {x}, response nano seconds: {d["nano_seconds"]}')
 ```
+
+## Full Code
+See [improved-spa-method.py](https://github.com/nxenon/h2spacex/blob/main/examples/improved-spa-method.py) for improved version of SPA and timing attack
 
 ## Reference of Improved Method:
 - [Listen to the whispers: web timing attacks that actually work](https://portswigger.net/research/listen-to-the-whispers-web-timing-attacks-that-actually-work)

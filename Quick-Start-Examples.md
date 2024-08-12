@@ -142,8 +142,11 @@ frame_parser.add_frames(resp)
 frame_parser.show_response_of_sent_requests()
 ```
 
-## Parse Response Automatically (Not Ready Yet)
-Use `start_thread_response_parsing()` method after setting up the connection:
+## Parse Response (Threaded) + Response Times for Timing Attacks
+**You have to use this method to get response times in nano seconds:**
+
+- Use `start_thread_response_parsing()` method after setting up the connection or after sending your requests:
+
 ```python
 ...IMPORTS...
 
@@ -154,18 +157,24 @@ h2_conn = H2OnTlsConnection(
 
 h2_conn.setup_connection()
 
-# start the thread which parses responses asynchronous
-h2_conn.start_thread_response_parsing(_timeout=0.5)
-...DO OTHER THINGS...
-...SEND REQUESTS...
+# ...Send Requests with Single Packet Attack Technique...
 
-# wait some time to parse all responses
-sleep(5)
+h2_conn.start_thread_response_parsing(_timeout=3)
+while not h2_conn.is_threaded_response_finished:
+    sleep(1)
 
-# close the connection to exit
+if h2_conn.is_threaded_response_finished is None:
+    print('Error has occurred!')
+    exit()
+
+frame_parser = h2_conn.threaded_frame_parser
+
 h2_conn.close_connection()
+
+for x in frame_parser.headers_and_data_frames.keys():
+    d = frame_parser.headers_and_data_frames[x]
+    print(f'Stream ID: {x}, response nano seconds: {d["nano_seconds"]}')
 ```
-If you are using this technique to parse the responses, you have to close the connection after getting all responses to stop response parsing and exit the thread (exit the script).
 
 ## Change the Default Client Settings
 For changing default Settings, before setting up the connection, you can use this method:
