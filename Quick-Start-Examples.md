@@ -20,6 +20,8 @@ h2_conn.setup_connection()
 ```
 For changing default Settings fields which the library sends, see this [part](#change-the-default-client-settings).
 
+- Also you can use new Raw HTTP/2 (no-tls) connection class which published on version 1.2.1
+    - see h2_connection.py -> H2Connection class
 
 ## Disable Logging (Printing)
 to avoid printing some stuff and errors, you can do this technique:
@@ -33,6 +35,16 @@ to avoid printing some stuff and errors, you can do this technique:
 
 also avoid using `show_response_of_sent_requests` function because it prints the responses!
 
+## Enable Debug Logging
+to print some logs which are only in debug mode, you can do this:
+
+1. just add this to first line of your code:
+
+
+          from h2spacex import logger
+          logger.debug = True
+
+but when you enable debug mode, you should not enable be_silent_key!
 
 ## Single Packet Attack on GET Requests (Requests without Body)
 See [GET-SPA-Methods](GET-SPA-Methods)
